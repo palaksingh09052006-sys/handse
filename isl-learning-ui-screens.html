@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174646">
+<title>Hands Together — ISL UI screens</title>
+<style>
+:root{--teal:#174646;--deep:#123b3b;--rose:#b5185f;--pink:#f49bce;--cream:#feffe0;--paper:#fff9dd;--lime:#d0e86e;--cyan:#35c1c2;--orange:#ff3b18;--sun:#ffb000;--muted:#55736c;--line:rgba(23,70,70,.18);--display:Impact,"Arial Narrow","Arial Black",sans-serif;--shadow:5px 6px 0 var(--teal)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--teal);background-color:var(--paper);background-image:radial-gradient(rgba(23,70,70,.08) .7px,transparent .7px);background-size:12px 12px;font:14px/1.45 "Trebuchet MS",Arial,sans-serif}button,input{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;min-height:74px;padding:8px clamp(14px,3vw,38px);border-bottom:2px solid var(--teal);background:var(--cream)}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;border:0;background:none;cursor:pointer;text-align:left}.brandmark{width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--teal);border-radius:50%;background:var(--orange);color:var(--cream);font:20px var(--display);transform:rotate(-8deg);box-shadow:3px 3px var(--teal)}.brandname{font:17px/.94 var(--display);text-transform:uppercase}.brandname small{display:block;margin-top:4px;color:var(--rose);font:900 8px "Trebuchet MS",Arial,sans-serif;letter-spacing:1.4px}
+.nav{display:flex;align-items:center;gap:3px;min-width:0;flex:1;overflow:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:8px 9px;border:1.5px solid transparent;border-radius:99px;background:none;cursor:pointer;font-size:9px;font-weight:950;white-space:nowrap;transition:.18s}.nav button:hover{background:var(--lime);transform:translateY(-2px) rotate(-1deg)}.nav button.active{border-color:var(--teal);background:var(--pink);box-shadow:2px 2px var(--teal)}.nav i{font-style:normal;font-size:15px}
+.top-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}.streak{padding:7px 10px;border:1.5px solid var(--teal);border-radius:99px;background:var(--sun);font-size:9px;font-weight:950;white-space:nowrap}.round-btn{width:34px;height:34px;border:1.5px solid var(--teal);border-radius:50%;background:var(--cream);cursor:pointer;transition:transform .2s}.round-btn:hover{transform:rotate(12deg)}.profile{display:flex;align-items:center;gap:6px;padding:4px 9px 4px 4px;border:1.5px solid var(--teal);border-radius:99px;background:var(--cyan);cursor:pointer;font-size:9px;font-weight:950}.avatar{width:27px;height:27px;display:grid;place-items:center;border:1px solid var(--teal);border-radius:50%;background:var(--pink);font:12px var(--display)}
+main{width:min(1320px,100%);margin:auto;padding:25px clamp(15px,3.2vw,42px) 65px}.screen{display:none;animation:arrive .35s cubic-bezier(.2,.8,.2,1) both}.screen.active{display:block}@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1,h2,h3,p{margin-top:0}.display,h1.display,h2.display,h3.display{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.4px}.kicker{display:inline-flex;align-items:center;gap:7px;font-size:9px;font-weight:950;letter-spacing:1.3px;text-transform:uppercase}.kicker:before{content:"✿";color:var(--rose);font-size:14px;animation:twinkle 4s infinite}@keyframes twinkle{50%{transform:rotate(35deg) scale(1.16)}}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:4px 0 19px}.heading h1{margin:5px 0 3px;font:clamp(34px,4.2vw,51px)/.93 var(--display);text-transform:uppercase}.heading p{margin:0;color:var(--muted);font-size:12px}.btn{min-height:41px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 15px;border:1.5px solid var(--teal);border-radius:99px;background:var(--cream);cursor:pointer;font-size:10px;font-weight:950;text-decoration:none;transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:3px 4px var(--teal)}.dark{background:var(--teal);color:var(--cream)}.hot{background:var(--rose);color:var(--cream)}.yellow{background:var(--lime)}.orange{background:var(--orange);color:var(--cream)}.card{border:1.5px solid var(--teal);border-radius:18px;background:var(--cream);box-shadow:var(--shadow)}
+.label{display:inline-block;padding:5px 9px;border:1.3px solid var(--teal);border-radius:99px;background:var(--cream);font-size:8px;font-weight:950;letter-spacing:.9px;text-transform:uppercase;transform:rotate(-2deg)}.flower{position:absolute;display:grid;place-items:center;width:58px;height:58px;border:1.3px solid var(--teal);border-radius:50%;background:var(--sun);color:var(--rose);font-size:34px;animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px) rotate(7deg)}}.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:21px 0 12px}.section-title h2{margin:0;font:24px/.95 var(--display);text-transform:uppercase}.link{border:0;background:none;color:var(--rose);font-size:9px;font-weight:950;cursor:pointer}.toast{position:fixed;z-index:50;right:20px;bottom:20px;max-width:min(340px,calc(100vw - 30px));padding:12px 16px;border:1.5px solid var(--teal);border-radius:14px;background:var(--lime);font-size:10px;font-weight:950;box-shadow:4px 5px var(--teal);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:none}
+.marquee{overflow:hidden;margin:18px 0 6px;border-block:1.5px solid var(--teal);background:var(--lime);white-space:nowrap}.marquee span{display:inline-block;padding:7px 0;font:17px var(--display);letter-spacing:1px;animation:roll 24s linear infinite}@keyframes roll{to{transform:translateX(-30%)}}
+
+/* HOME */
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;min-height:365px;padding:clamp(24px,4vw,48px);border:2px solid var(--teal);border-radius:28px;background:var(--orange);color:var(--cream);box-shadow:8px 9px var(--teal)}.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(254,255,224,.18) 1px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(90deg,#000,transparent 86%)}.hero-copy{position:relative;z-index:2}.hero h1{max-width:590px;margin:14px 0;font:clamp(49px,7vw,80px)/.81 var(--display);text-transform:uppercase}.hero h1 em{color:var(--lime);font-style:normal;text-shadow:2px 2px var(--teal)}.hero p{max-width:420px;margin:0 0 19px;color:#fff3d6;font-size:13px}.hero-actions{display:flex;gap:8px;flex-wrap:wrap}.hero-art{height:285px;position:relative;display:grid;place-items:center}.orbit{position:absolute;width:245px;height:245px;border:2px solid var(--teal);border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 15px rgba(254,255,224,.4),0 8px rgba(23,70,70,.2);animation:bob 5s infinite}.orbit:after{content:"";position:absolute;inset:19px;border:1px dashed var(--teal);border-radius:50%}.hello{z-index:1;width:210px;min-height:137px;display:grid;place-content:center;border:2px solid var(--teal);border-radius:22px 16px 23px 17px;background:var(--pink);color:var(--teal);text-align:center;transform:rotate(-7deg);box-shadow:7px 8px var(--teal);animation:sway 6s ease-in-out infinite}@keyframes sway{50%{transform:rotate(-3deg) translateY(-5px)}}.hello small{font-size:8px;font-weight:950;letter-spacing:1.5px}.hello strong{font:48px/.95 var(--display)}.hello span{font-size:8px;font-weight:900}.sticker1{top:3%;right:3%;background:var(--cyan);color:var(--teal)}.sticker2{bottom:7%;left:0;width:auto;height:auto;padding:8px 12px;border-radius:99px;background:var(--cream);color:var(--teal);font-size:8px;font-weight:950;transform:rotate(4deg)}.sticker3{right:8%;bottom:0;background:none;border:0;color:var(--sun);font-size:37px;text-shadow:2px 2px var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 24px}.stat{display:flex;align-items:center;gap:12px;min-height:79px;padding:12px 16px;border:1.5px solid var(--teal);border-radius:16px;background:var(--cream);box-shadow:4px 5px var(--teal);transform:rotate(-.5deg)}.stat:nth-child(2){background:var(--pink);transform:rotate(.5deg)}.stat:nth-child(3){background:var(--cyan);transform:rotate(-.4deg)}.stat i{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--teal);border-radius:50%;background:var(--sun);font-style:normal;font-size:17px}.stat b{display:block;font:23px/.9 var(--display);text-transform:uppercase}.stat small{font-size:8px;font-weight:850}
+.home-cards{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.continue,.community-promo{position:relative;overflow:hidden;min-height:150px;padding:18px}.continue h3,.community-promo h3{margin:12px 0 5px;font:25px/.9 var(--display);text-transform:uppercase}.continue p,.community-promo p{margin:0 0 12px;color:var(--muted);font-size:10px}.continue .flower{right:17px;top:43px;width:60px;height:60px}.meter{width:min(310px,75%);height:8px;margin:10px 0;border:1px solid var(--teal);border-radius:99px;background:white;overflow:hidden}.meter span{display:block;width:64%;height:100%;border-radius:99px;background:var(--rose)}.community-promo{background:var(--pink)}.community-promo:after{content:"✿";position:absolute;right:3px;bottom:-35px;color:var(--orange);font-size:105px}.week{display:flex;align-items:center;gap:7px;margin-top:14px;padding:12px 15px}.week b{margin-right:auto;font-size:9px}.day{width:25px;height:25px;display:grid;place-items:center;border:1px solid var(--teal);border-radius:50%;background:white;font-size:8px;font-weight:950}.day.done{background:var(--lime)}.day.today{background:var(--rose);color:white}
+
+/* LEARN */
+.path-banner{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:20px 22px;border:2px solid var(--teal);border-radius:20px;background:var(--lime)}.path-banner h2{margin:8px 0 4px;font:34px/.9 var(--display);text-transform:uppercase}.path-banner p{margin:0;color:#52685a;font-size:10px}.circle-progress{width:88px;height:88px;display:grid;place-content:center;border:2px solid var(--teal);border-radius:50%;background:var(--pink);box-shadow:4px 4px var(--teal);font:24px var(--display);text-align:center;transform:rotate(5deg)}.circle-progress small{font:800 7px "Trebuchet MS",Arial,sans-serif;letter-spacing:1px}.lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lesson{position:relative;min-height:154px;padding:14px;border:1.5px solid var(--teal);border-radius:17px;background:var(--cream);box-shadow:4px 5px var(--teal);text-align:left;cursor:pointer;transition:.2s}.lesson:hover{transform:translateY(-4px) rotate(-1deg)}.lesson:nth-child(3n+2){background:var(--pink);transform:rotate(.5deg)}.lesson:nth-child(3n){background:#bfeeee;transform:rotate(-.5deg)}.lesson.selected{outline:3px solid var(--rose);outline-offset:2px}.lesson-no{width:29px;height:29px;display:grid;place-items:center;border:1px solid var(--teal);border-radius:50%;background:var(--sun);font:13px var(--display)}.lesson-status{position:absolute;right:12px;top:14px;font-size:8px;font-weight:950;text-transform:uppercase}.lesson h3{margin:14px 0 4px;font:21px/.9 var(--display);text-transform:uppercase}.lesson p{margin:0;color:#4d685f;font-size:9px}.lesson-detail{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:16px;padding:15px 18px;background:var(--teal);color:var(--cream)}.lesson-detail h3{margin:4px 0;font:22px/.9 var(--display);text-transform:uppercase}.lesson-detail p{margin:0;color:#d3e4cd;font-size:9px}
+
+/* PRACTISE */
+.practice-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:15px}.practice-poster{min-height:390px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border:2px solid var(--teal);border-radius:22px;background:var(--pink);box-shadow:6px 7px var(--teal)}.practice-poster:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 13px,rgba(181,24,95,.06) 13px 15px)}.practice-poster>*{position:relative}.practice-poster h2{max-width:290px;margin:14px 0;font:clamp(38px,5vw,61px)/.82 var(--display);text-transform:uppercase}.big-flower{align-self:center;width:145px;height:145px;display:grid;place-items:center;border:2px solid var(--teal);border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 15px var(--lime);color:var(--rose);font-size:67px;animation:bob 4s infinite}.practice-poster small{font-size:8px;font-weight:950;letter-spacing:1px}
+.quiz{padding:20px;border:2px solid var(--teal);border-radius:22px;background:var(--cream);box-shadow:6px 7px var(--teal)}.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9px;font-weight:950}.quiz-track{height:9px;flex:1;margin:0 8px;border:1px solid var(--teal);border-radius:99px;background:#fff;overflow:hidden}.quiz-track span{display:block;width:22%;height:100%;background:var(--cyan);transition:width .4s}.word-prompt{width:min(285px,100%);margin:21px auto 10px;padding:15px;border:1.5px solid var(--teal);border-radius:16px;background:var(--sun);text-align:center;transform:rotate(-2deg);box-shadow:4px 5px var(--teal)}.word-prompt small{display:block;font-size:7px;font-weight:950;letter-spacing:1.2px}.word-prompt strong{font:37px/.95 var(--display);text-transform:uppercase}.quiz h3{margin:15px 0 10px;text-align:center;font-size:13px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.answer{min-height:45px;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.3px solid var(--teal);border-radius:12px;background:white;text-align:left;cursor:pointer;font-size:9px;font-weight:900;transition:.18s}.answer:hover{background:#e2f8ef;transform:translateY(-2px)}.answer.selected{background:var(--cyan)}.answer.correct{background:var(--lime)}.answer.wrong{background:#ffc5da}.answer span{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--cream);font:12px var(--display)}.quiz-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.feedback{min-height:24px;margin:0;color:var(--muted);font-size:9px;font-weight:850}.tip{margin-top:15px;padding:13px 16px;background:var(--cyan);font-size:9px}
+
+/* CAMERA */
+.camera-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.camera-frame{position:relative;min-height:420px;display:grid;place-items:center;overflow:hidden;border:2px solid var(--teal);border-radius:23px;background:var(--deep);color:var(--cream);box-shadow:7px 8px var(--teal)}.camera-frame:before{content:"";position:absolute;inset:15px;border:1px solid rgba(254,255,224,.22);border-radius:15px;background-image:linear-gradient(rgba(254,255,224,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(254,255,224,.08) 1px,transparent 1px);background-size:32px 32px}.corner{position:absolute;width:28px;height:28px;border-color:var(--lime);border-style:solid}.c1{top:25px;left:25px;border-width:3px 0 0 3px}.c2{top:25px;right:25px;border-width:3px 3px 0 0}.c3{bottom:25px;left:25px;border-width:0 0 3px 3px}.c4{right:25px;bottom:25px;border-width:0 3px 3px 0}.cam-top,.cam-bottom{position:absolute;z-index:3;left:22px;right:22px;display:flex;justify-content:space-between;font-size:8px;font-weight:950}.cam-top{top:20px}.cam-bottom{bottom:19px}.cam-dot{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:var(--rose);animation:pulse 1.3s infinite}@keyframes pulse{50%{opacity:.3;transform:scale(.75)}}.person{position:relative;z-index:1;width:200px;height:260px;display:grid;place-items:center;opacity:.78}.person-head{position:absolute;top:10px;width:82px;height:99px;border:3px solid var(--teal);border-radius:48% 48% 44% 44%;background:var(--pink)}.person-body{position:absolute;bottom:11px;width:165px;height:127px;border:3px solid var(--teal);border-radius:70px 70px 16px 16px;background:var(--cyan)}.person-hand{position:absolute;z-index:2;top:83px;right:1px;width:45px;height:88px;border:3px solid var(--teal);border-radius:25px 22px 12px 12px;background:var(--lime);transform:rotate(17deg)}.cam-caption{position:absolute;z-index:3;bottom:57px;padding:6px 9px;border:1px solid var(--lime);border-radius:99px;background:var(--deep);font-size:7px;font-weight:950;letter-spacing:1px}.cam-flash{position:absolute;z-index:4;inset:0;display:none;place-items:center;background:rgba(254,255,224,.88);color:var(--rose);font:44px var(--display)}.camera-frame.captured .cam-flash{display:grid;animation:flash .5s}@keyframes flash{0%,100%{opacity:0}35%{opacity:1}}
+.camera-guide{padding:20px;background:var(--lime)}.camera-guide h2{margin:10px 0 6px;font:32px/.9 var(--display);text-transform:uppercase}.camera-guide p{font-size:10px;color:#4c685f}.guide-steps{display:grid;gap:8px;margin:16px 0}.guide-step{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:11px;background:rgba(254,255,224,.7);font-size:8px;font-weight:900}.guide-step span{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--pink);font:13px var(--display)}.camera-guide .btn{width:100%;margin-top:5px}.camera-guide .privacy{margin:8px 0 0;text-align:center;font-size:8px}
+
+/* DICTIONARY / SAVED */
+.tools{display:flex;align-items:center;gap:9px;margin:16px 0 13px}.search{height:43px;display:flex;align-items:center;gap:8px;flex:1;padding:0 13px;border:1.5px solid var(--teal);border-radius:99px;background:var(--cream)}.search input{width:100%;border:0;outline:0;background:none;font-size:10px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{padding:7px 11px;border:1.4px solid var(--teal);border-radius:99px;background:var(--cream);cursor:pointer;font-size:8px;font-weight:950}.chip.active{background:var(--teal);color:var(--cream)}.sign-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.sign{overflow:hidden;border:1.4px solid var(--teal);border-radius:16px;background:var(--cream);box-shadow:4px 5px var(--teal);transition:transform .18s}.sign:hover{transform:translateY(-3px) rotate(-.4deg)}.sign-art{position:relative;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:12px;background:var(--pink)}.sign:nth-child(3n+2) .sign-art{background:var(--lime)}.sign:nth-child(3n) .sign-art{background:var(--cyan)}.sign-art:after{content:"✿";position:absolute;right:6px;bottom:-22px;color:rgba(181,24,95,.25);font-size:78px;transform:rotate(15deg)}.sign-tag{z-index:1;padding:4px 7px;border:1px solid var(--teal);border-radius:99px;background:var(--cream);font-size:7px;font-weight:950;text-transform:uppercase}.sign-word{z-index:1;font:33px/.86 var(--display);text-transform:uppercase}.sign-word small{display:block;margin-top:6px;font:800 7px "Trebuchet MS",Arial,sans-serif;letter-spacing:1.1px}.heart{position:absolute;z-index:2;right:9px;top:9px;width:28px;height:28px;border:1px solid var(--teal);border-radius:50%;background:var(--cream);cursor:pointer}.heart.saved{background:var(--rose);color:white}.sign-copy{padding:10px 12px}.sign-copy h3{margin:0 0 3px;font-size:12px}.sign-copy p{margin:0;color:var(--muted);font-size:8px}.sign-actions{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:9px}.sign-actions small{font-size:7px;font-weight:850}.mini{padding:6px 8px;border:1px solid var(--teal);border-radius:99px;background:var(--cream);cursor:pointer;font-size:7px;font-weight:950}.mini:hover{background:var(--sun)}.saved-banner{position:relative;margin:12px 0;padding:16px 19px;border:1.5px solid var(--teal);border-radius:18px;background:var(--rose);color:var(--cream);box-shadow:5px 6px var(--teal)}.saved-banner h2{margin:0 0 3px;font:25px/.9 var(--display);text-transform:uppercase}.saved-banner p{margin:0;font-size:9px;color:#ffe1ec}.saved-count{position:absolute;right:17px;top:50%;padding:8px 10px;border:1px solid var(--teal);border-radius:99px;background:var(--lime);color:var(--teal);font-size:8px;font-weight:950;transform:translateY(-50%) rotate(4deg)}.empty{padding:25px;border:1.5px dashed var(--teal);border-radius:16px;text-align:center;font-size:10px;color:var(--muted)}
+
+/* PLAY & COLLECT */
+.play-banner{position:relative;overflow:hidden;min-height:230px;padding:24px;border:2px solid var(--teal);border-radius:23px;background:var(--cyan)}.play-banner h2{max-width:580px;margin:9px 0;font:clamp(36px,5vw,60px)/.82 var(--display);text-transform:uppercase}.play-banner p{max-width:410px;font-size:10px}.ticket{position:absolute;right:8%;top:22px;width:155px;height:180px;display:grid;place-content:center;border:2px dashed var(--teal);border-radius:17px;background:var(--sun);text-align:center;transform:rotate(7deg);box-shadow:6px 6px var(--teal)}.ticket b{font:53px/.9 var(--display)}.ticket small{font-size:8px;font-weight:950;letter-spacing:1px}.challenge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.challenge{min-height:170px;padding:14px;border:1.5px solid var(--teal);border-radius:17px;background:var(--cream);box-shadow:4px 5px var(--teal)}.challenge:nth-child(2){background:var(--pink)}.challenge:nth-child(3){background:var(--lime)}.challenge-icon{width:35px;height:35px;display:grid;place-items:center;border:1px solid var(--teal);border-radius:50%;background:var(--sun);font-size:17px}.challenge h3{margin:11px 0 4px;font:20px/.9 var(--display);text-transform:uppercase}.challenge p{margin:0 0 10px;font-size:8px}.collect{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:14px 17px;background:var(--teal);color:var(--cream)}.collect h3{margin:0;font:21px/.9 var(--display);text-transform:uppercase}.collect p{margin:4px 0 0;font-size:8px;color:#d8e8d0}
+
+/* COMMUNITY */
+.community-banner{position:relative;overflow:hidden;padding:22px 24px;border:2px solid var(--teal);border-radius:22px;background:var(--pink)}.community-banner h2{max-width:700px;margin:7px 0;font:clamp(36px,5vw,58px)/.82 var(--display);text-transform:uppercase}.community-banner p{max-width:500px;margin:0;font-size:10px}.community-banner .flower{right:28px;top:29px;background:var(--sun)}.community-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:15px}.feed{display:grid;gap:11px}.post{padding:14px;border:1.4px solid var(--teal);border-radius:16px;background:var(--cream);box-shadow:4px 4px var(--teal)}.post-head{display:flex;gap:8px;align-items:center}.post-avatar{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--teal);border-radius:50%;background:var(--cyan);font-size:9px;font-weight:950}.post:nth-child(2) .post-avatar{background:var(--sun)}.post-head b{display:block;font-size:9px}.post-head small{display:block;color:var(--muted);font-size:7px}.post p{margin:10px 0;font-size:9px}.post-note{padding:13px;border:1.3px dashed var(--teal);border-radius:12px;background:var(--lime);font:22px/.9 var(--display);text-align:center;text-transform:uppercase;transform:rotate(-.5deg)}.post-actions{display:flex;gap:12px;margin-top:9px}.post-actions button{border:0;background:none;cursor:pointer;font-size:8px;font-weight:950}.community-side{display:grid;align-content:start;gap:11px}.club{padding:15px;background:var(--orange);color:var(--cream)}.club h3{margin:9px 0 5px;font:23px/.9 var(--display);text-transform:uppercase}.club p{margin:0 0 10px;font-size:8px;color:#fff1d9}.event{padding:15px;background:var(--cyan)}.event h3{margin:9px 0 4px;font:21px/.9 var(--display);text-transform:uppercase}.event p{margin:0 0 10px;font-size:8px}.event-date{display:inline-block;padding:4px 7px;border:1px solid var(--teal);border-radius:99px;background:var(--cream);font-size:7px;font-weight:950}
+
+/* PROGRESS */
+.progress-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 21px;border:2px solid var(--teal);border-radius:19px;background:var(--lime)}.progress-banner h2{margin:7px 0 4px;font:32px/.9 var(--display);text-transform:uppercase}.progress-banner p{margin:0;font-size:9px}.score{width:96px;height:96px;display:grid;place-content:center;border:2px solid var(--teal);border-radius:50%;background:var(--pink);box-shadow:4px 4px var(--teal);font:27px var(--display);text-align:center;transform:rotate(5deg)}.score small{display:block;font:800 7px "Trebuchet MS",Arial,sans-serif;letter-spacing:1px}.progress-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:13px 0}.progress-stat{padding:12px;border:1.4px solid var(--teal);border-radius:14px;background:var(--cream);text-align:center}.progress-stat b{display:block;font:25px/.9 var(--display)}.progress-stat small{font-size:7px;font-weight:950;text-transform:uppercase}.progress-columns{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}.chart-card,.wins{padding:16px}.chart-card h3,.wins h3{margin:0 0 10px;font:21px/.9 var(--display);text-transform:uppercase}.chart{height:155px;display:flex;align-items:end;justify-content:space-around;gap:10px;padding:8px 10px 20px;border:1px solid var(--teal);border-radius:13px;background:#fffef2}.bar{position:relative;width:10%;min-width:20px;border:1px solid var(--teal);border-bottom:0;border-radius:8px 8px 0 0;background:var(--pink);transform-origin:bottom;animation:grow .8s both}.bar:nth-child(2n){background:var(--cyan)}.bar:nth-child(3n){background:var(--sun)}@keyframes grow{from{transform:scaleY(.1)}to{transform:scaleY(1)}}.bar small{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:7px;font-weight:950}.win-list{display:grid;gap:7px}.win{display:flex;align-items:center;gap:8px;padding:7px;border:1px solid var(--line);border-radius:11px;background:white}.win span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--sun)}.win b{display:block;font-size:8px}.win small{display:block;color:var(--muted);font-size:7px}
+
+/* NOTIFICATIONS + PROFILE */
+.notices{display:grid;gap:9px;max-width:850px}.notice{display:flex;align-items:center;gap:11px;padding:12px;border:1.4px solid var(--teal);border-radius:14px;background:var(--cream);box-shadow:3px 4px var(--teal)}.notice.unread{background:var(--pink)}.notice-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--teal);border-radius:50%;background:var(--lime);font-size:16px}.notice b{display:block;font-size:9px}.notice p{margin:2px 0 0;color:var(--muted);font-size:8px}
+.profile-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px}.profile-card{padding:19px;background:var(--cyan);text-align:center}.profile-big{width:82px;height:82px;display:grid;place-items:center;margin:0 auto 10px;border:2px solid var(--teal);border-radius:50%;background:var(--pink);box-shadow:4px 4px var(--teal);font:33px var(--display)}.profile-card h2{margin:0 0 3px;font:26px/.9 var(--display);text-transform:uppercase}.profile-card p{font-size:8px}.settings{padding:17px}.settings h3{margin:0 0 8px;font:21px/.9 var(--display);text-transform:uppercase}.setting{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:9px;font-weight:900}.toggle{width:39px;height:22px;padding:2px;border:1px solid var(--teal);border-radius:99px;background:#dce8d8;cursor:pointer}.toggle:after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:white;transition:.2s}.toggle[aria-checked=true]{background:var(--rose)}.toggle[aria-checked=true]:after{transform:translateX(16px)}.help{margin-top:11px;padding:10px;border-radius:11px;background:var(--lime);font-size:8px}
+@media(max-width:1100px){.top{flex-wrap:wrap;gap:7px}.brand{margin-right:auto}.top-actions{margin-left:auto}.nav{order:3;flex-basis:100%;padding:2px 0 5px}.sign-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:740px){main{padding:18px 13px 42px}.top{position:relative}.brandname{font-size:15px}.nav{justify-content:space-between}.nav button{padding:7px}.nav button span:last-child{display:none}.nav i{font-size:17px}.streak{font-size:8px;padding:6px 8px}.profile-name{display:none}.heading{align-items:start;flex-direction:column}.heading>.btn{align-self:stretch}.hero{grid-template-columns:1fr;padding:25px 20px 8px}.hero h1{font-size:55px}.hero-art{height:226px}.orbit{width:195px;height:195px}.hello{width:177px;min-height:119px}.hello strong{font-size:40px}.stats{gap:7px}.stat{min-height:68px;padding:9px;gap:7px}.stat i{width:30px;height:30px;font-size:13px}.stat b{font-size:18px}.stat small{font-size:7px}.home-cards,.practice-grid,.camera-layout,.community-layout,.progress-columns,.profile-layout{grid-template-columns:1fr}.lesson-grid{grid-template-columns:1fr 1fr}.lesson{min-height:139px;padding:12px}.lesson h3{font-size:17px}.lesson-detail{align-items:start;flex-direction:column}.lesson-detail .btn{width:100%}.practice-poster{min-height:260px}.big-flower{width:120px;height:120px;font-size:55px}.camera-frame{min-height:350px}.camera-guide{order:-1}.play-banner{min-height:275px}.play-banner h2{max-width:64%;font-size:46px}.ticket{right:5%;top:auto;bottom:18px;width:112px;height:130px}.ticket b{font-size:38px}.challenge-grid{grid-template-columns:1fr 1fr}.progress-stats{grid-template-columns:1fr 1fr}.saved-count{position:static;display:inline-block;margin-top:9px;transform:rotate(2deg)}.tools{align-items:stretch;flex-direction:column}.section-title h2{font-size:21px}}
+@media(max-width:420px){.hero h1{font-size:46px}.hero p{font-size:11px}.hero-art{height:208px}.stats{grid-template-columns:1fr}.stat{min-height:57px}.stat i{margin-left:3px}.lesson-grid,.sign-grid,.challenge-grid,.answers{grid-template-columns:1fr}.lesson{min-height:123px}.play-banner h2{max-width:100%}.ticket{position:relative;right:auto;bottom:auto;width:100%;height:auto;margin-top:15px;padding:8px;display:flex;align-items:center;gap:10px;transform:rotate(-2deg)}.ticket b{font-size:28px}.quiz-bottom{align-items:stretch;flex-direction:column}.quiz-bottom .btn{width:100%}.week{gap:4px;padding:9px}.day{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Palette pass: match the supplied swatch and keep every surface high-contrast. */
+:root{--teal:#174646;--deep:#174646;--rose:#B5185F;--pink:#B5185F;--cream:#FEFFE0;--paper:#174646;--lime:#D0E86E;--cyan:#35C1C2;--orange:#B5185F;--sun:#D0E86E;--muted:#456762;--line:rgba(23,70,70,.22);--shadow:5px 6px 0 rgba(23,70,70,.24)}
+body{background-color:var(--teal);background-image:linear-gradient(rgba(254,255,224,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(254,255,224,.045) 1px,transparent 1px);background-size:34px 34px;color:var(--cream);font-size:16px}
+.top{background:var(--cream);color:var(--teal)}
+.nav button{color:var(--teal);font-size:10px}
+.nav button.active{color:var(--teal);background:var(--lime)}
+.heading h1,.section-title h2{color:var(--cream)}
+.heading p{color:#D5E5D8;font-size:14px}
+.kicker{color:var(--lime);font-size:10px}
+.kicker:before{color:var(--cyan)}
+.label{color:var(--teal);background:var(--cream);font-size:10px}
+.btn{font-size:11px}
+.card,.stat,.week,.quiz,.lesson,.camera-guide,.sign,.challenge,.progress-stat,.chart-card,.wins,.notice,.settings,.profile-card{color:var(--teal)}
+.hero{background:var(--rose);color:var(--cream)}
+.hero p{color:var(--cream);font-size:14px}
+.hero h1 em{color:var(--lime);text-shadow:2px 2px var(--teal)}
+.hero .btn:not(.yellow){background:var(--cream);color:var(--teal)}
+.stat:nth-child(2){background:var(--rose);color:var(--cream)}
+.stat:nth-child(2) small{color:var(--cream)}
+.stat:nth-child(3){background:var(--cyan);color:var(--teal)}
+.community-promo{background:var(--cyan);color:var(--teal)}
+.community-promo p{color:var(--teal)}
+.community-promo:after{color:var(--rose)}
+.continue,.week{background:var(--cream);color:var(--teal)}
+.path-banner{background:var(--lime);color:var(--teal)}
+.lesson:nth-child(3n+2){background:var(--rose);color:var(--cream)}
+.lesson:nth-child(3n+2) p,.lesson:nth-child(3n+2) .lesson-status{color:var(--cream)}
+.lesson:nth-child(3n){background:var(--cyan);color:var(--teal)}
+.lesson p{color:var(--muted);font-size:10px}
+.lesson-detail{background:var(--teal);color:var(--cream)}
+.practice-poster{background:var(--rose);color:var(--cream)}
+.practice-poster:before{background:repeating-linear-gradient(135deg,transparent 0 13px,rgba(254,255,224,.08) 13px 15px)}
+.quiz{background:var(--cream);color:var(--teal)}
+.answer{background:var(--cream);color:var(--teal)}
+.answer:hover{background:var(--cyan)}
+.answer.selected{background:var(--cyan);color:var(--teal)}
+.answer.correct{background:var(--lime);color:var(--teal)}
+.tip{background:var(--cyan);color:var(--teal)}
+.camera-frame{background:var(--teal);color:var(--cream)}
+.camera-guide{background:var(--cream);color:var(--teal)}
+.guide-step{background:var(--cream);color:var(--teal)}
+.sign{background:var(--cream);color:var(--teal)}
+.sign-art{background:var(--rose);color:var(--cream)}
+.sign:nth-child(3n+2) .sign-art{background:var(--lime);color:var(--teal)}
+.sign:nth-child(3n) .sign-art{background:var(--cyan);color:var(--teal)}
+.sign-tag,.heart,.mini,.chip,.search{background:var(--cream);color:var(--teal)}
+.heart.saved{background:var(--rose);color:var(--cream)}
+.chip.active{background:var(--teal);color:var(--cream)}
+.search input{color:var(--teal)}
+.search input::placeholder{color:#55736C}
+.saved-banner{background:var(--rose);color:var(--cream)}
+.saved-banner p{color:var(--cream)}
+.play-banner{background:var(--cyan);color:var(--teal)}
+.ticket{background:var(--lime);color:var(--teal)}
+.challenge:nth-child(2){background:var(--rose);color:var(--cream)}
+.challenge:nth-child(2) p{color:var(--cream)}
+.challenge:nth-child(3){background:var(--lime);color:var(--teal)}
+.collect{background:var(--teal);color:var(--cream)}
+.community-banner{background:var(--rose);color:var(--cream)}
+.community-banner p{color:var(--cream)}
+.club{background:var(--rose);color:var(--cream)}
+.club p{color:var(--cream)}
+.event{background:var(--cyan);color:var(--teal)}
+.progress-banner{background:var(--lime);color:var(--teal)}
+.progress-stat,.chart-card,.wins{background:var(--cream);color:var(--teal)}
+.chart{background:var(--cream)}
+.notice{background:var(--cream);color:var(--teal)}
+.notice.unread{background:var(--rose);color:var(--cream)}
+.notice.unread p{color:var(--cream)}
+.profile-card{background:var(--cyan);color:var(--teal)}
+.settings{background:var(--cream);color:var(--teal)}
+.help{background:var(--lime);color:var(--teal)}
+small{font-size:10px!important}
+.kicker,.label,.nav button,.streak,.profile,.sign-tag,.chip,.mini,.lesson-status,.guide-step,.privacy{font-size:10px}
+.stat small,.sign-copy p,.sign-actions small,.sign-word small,.lesson p,.challenge p,.post p,.post-head small,.post-actions button,.event-date,.notice p,.progress-stat small,.win small{font-size:10px}
+.feedback{color:#456762}
+.answer,.quiz-head,.feedback,.tip,.search input,.post-head b,.post-actions button,.event-date,.cam-top,.cam-bottom,.cam-caption,.camera-readout,.cam-status-pill,.demo-tag,.mascot-name,.track-ok,.track-adjust,.win b,.win small,.setting,.help,.profile-card p,.club p,.event p{font-size:10px}
+.feedback{font-size:11px}
+.tip{font-size:11px}
+.sign-copy p,.post p,.notice p,.lesson p{font-size:11px}
+.sign-actions small,.sign-tag,.mini,.chip,.guide-step,.privacy{font-size:10px}
+.tracking-svg{opacity:.18;transition:opacity .25s}
+.camera-frame.tracking-on .tracking-svg{opacity:.95}
+.btn:not(.dark):not(.hot):not(.orange){color:var(--teal)}
+.marquee span{color:var(--teal)}
+.hello{background:var(--rose);color:var(--cream)}
+.mascot-stage.mascot-paused .mascot-arm{animation-play-state:paused}
+.auto-flow{margin-top:9px;padding:10px 12px;border:1.3px solid var(--teal);border-radius:12px;background:var(--lime);color:var(--teal);font-size:9px}
+.auto-flow span,.auto-feedback{display:block;font-size:10px;font-weight:950;letter-spacing:.4px}
+.auto-flow b{display:block;margin-top:4px;font-size:11px}
+.auto-feedback{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);color:var(--teal);letter-spacing:0;line-height:1.4}
+.next-sign{margin-top:12px;padding:10px;border:1px dashed var(--teal);border-radius:12px;background:var(--lime);color:var(--teal)}
+.next-sign small{display:block;font-size:9px!important;font-weight:950;letter-spacing:.8px}
+.next-sign b{display:block;margin-top:5px;font-size:11px}
+.next-sign b span{color:var(--rose)}
+.link,.text-button{color:var(--lime)}
+.empty{background:var(--teal);color:var(--cream)}
+.avatar,.profile-big,.score,.circle-progress{color:var(--cream)}
+.word-categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0}
+.category-card{min-height:86px;display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:12px;border:1.5px solid var(--cream);border-radius:15px;background:var(--cream);color:var(--teal);text-align:left;cursor:pointer;transition:background .18s,border-color .18s}
+.category-card:hover{border-color:var(--cyan);background:#F5F8D8}
+.category-card.active{border:2px solid var(--lime);background:var(--rose);color:var(--cream)}
+.category-mark{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--teal);border-radius:50%;background:var(--lime);color:var(--teal);font-size:17px}
+.category-card b{display:block;font-size:13px}
+.category-card small{display:block;margin-top:3px;color:var(--muted);font-size:10px!important}
+.category-card.active small{color:var(--cream)}
+.category-card>strong{font:19px var(--display);opacity:.7}
+.word-shelf{padding:18px;border:1.5px solid var(--teal);border-radius:18px;background:var(--cream);color:var(--teal);box-shadow:4px 5px var(--teal)}
+.shelf-heading{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:13px}
+.shelf-heading h2{margin:5px 0;font:28px/.95 var(--display);text-transform:uppercase}
+.shelf-heading p{margin:0;color:#456762;font-size:12px}
+.word-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.word-item{display:grid;grid-template-columns:1fr auto;gap:3px 9px;align-items:center;padding:12px;border:1px solid rgba(23,70,70,.25);border-radius:12px;background:#F8F9D8;color:var(--teal);text-align:left;cursor:pointer;transition:background .18s}
+.word-item:hover{background:var(--cyan)}
+.word-item b{font-size:13px;text-transform:capitalize}
+.word-item small{grid-column:1;font-size:10px!important;color:#456762}
+.word-item span{grid-column:2;grid-row:1/3;font-size:10px;font-weight:900;color:var(--rose)}
+.camera-path{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:13px;border-radius:12px;background:var(--teal);color:var(--cream)}
+.camera-path b{font-size:12px}.camera-path p{margin:3px 0 0;color:var(--cream);font-size:10px}
+.collect{flex-wrap:wrap}
+.brandmark,.label,.btn,.stat,.lesson,.ticket,.post-note,.score,.saved-count,.question-word,.hello,.category-card,.word-item,.sign,.challenge{rotate:none}
+.brandmark,.label,.stat,.lesson,.ticket,.post-note,.score,.saved-count,.question-word,.hello,.sticker2{transform:none!important}
+.nav button:hover{transform:translateY(-2px)!important}
+.btn:hover{transform:translateY(-2px)!important}
+.stat:nth-child(n),.lesson:nth-child(n){transform:none!important}
+.lesson:hover,.sign:hover{transform:translateY(-3px)!important}
+.ticket,.post-note,.score,.saved-count,.question-word{rotate:none!important}
+.hello{animation:none!important}
+@media(max-width:740px){.word-categories{grid-template-columns:1fr 1fr}.word-list{grid-template-columns:1fr}.shelf-heading{flex-direction:column}.camera-path{align-items:flex-start;flex-direction:column}.camera-path .btn{width:100%}}
+@media(max-width:420px){.word-categories{grid-template-columns:1fr}}
+
+/* Mascot-led camera lesson */
+.session-intro{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 13px;padding:12px 16px;border:1.5px solid var(--cream);border-radius:15px;background:rgba(254,255,224,.08);color:var(--cream)}
+.session-intro strong{display:block;font:24px/.9 var(--display);letter-spacing:.5px}
+.session-intro small{display:block;margin-top:5px;color:#D5E5D8;letter-spacing:.7px}
+.session-steps{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.session-steps span{padding:7px 9px;border:1px solid var(--cream);border-radius:99px;font-size:10px;font-weight:900}
+.session-steps span.active{background:var(--lime);color:var(--teal)}
+.coach-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:14px}
+.mascot-card{padding:16px;border:2px solid var(--teal);border-radius:20px;background:var(--cyan);color:var(--teal);box-shadow:6px 7px var(--teal)}
+.mascot-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mascot-head h2{margin:8px 0 2px;font:27px/.9 var(--display);text-transform:uppercase}
+.mascot-head p{margin:0;font-size:11px}
+.demo-tag{padding:6px 8px;border:1px solid var(--teal);border-radius:99px;background:var(--cream);font-size:9px;font-weight:950;white-space:nowrap}
+.mascot-stage{position:relative;height:213px;margin:12px 0;border:1.5px solid var(--teal);border-radius:16px;background:var(--cream);display:grid;place-items:center;overflow:hidden}
+.mascot-stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(23,70,70,.12) .7px,transparent .7px);background-size:12px 12px}
+.mascot-svg{position:relative;z-index:1;width:195px;height:195px;overflow:visible}
+.mascot-arm{transform-box:view-box;stroke:var(--teal);stroke-width:13;stroke-linecap:round;fill:none;transform-origin:110px 142px}
+.mascot-arm.left{animation:signLeft 2.4s ease-in-out infinite}
+.mascot-arm.right{animation:signRight 2.4s ease-in-out infinite}
+.mascot-stage.replaying .mascot-arm.left,.mascot-stage.replaying .mascot-arm.right{animation-duration:.7s}
+@keyframes signLeft{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-27deg)}}
+@keyframes signRight{0%,100%{transform:rotate(12deg)}50%{transform:rotate(35deg)}}
+.mascot-slow .mascot-arm.left,.mascot-slow .mascot-arm.right{animation-duration:5s}
+.mascot-name{position:absolute;left:11px;bottom:10px;z-index:2;padding:5px 8px;border:1px solid var(--teal);border-radius:99px;background:var(--lime);font-size:9px;font-weight:950}
+.mascot-controls{display:flex;gap:7px}
+.mascot-controls .btn{flex:1}
+.camera-frame{min-height:300px;box-shadow:6px 7px var(--teal)}
+.person{transform:scale(.82);transform-origin:center}
+.tracking-svg{position:absolute;z-index:2;width:80%;height:74%;inset:13% 10%;overflow:visible;opacity:.9}
+.tracking-svg path{fill:none;stroke:var(--lime);stroke-width:2;stroke-dasharray:5 4}
+.tracking-svg circle{fill:var(--cyan);stroke:var(--cream);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:landmark 1.2s ease-in-out infinite alternate}
+@keyframes landmark{to{transform:scale(1.3);fill:var(--lime)}}
+.cam-status-pill{padding:5px 8px;border:1px solid var(--lime);border-radius:99px;background:var(--teal);color:var(--lime);font-size:9px;font-weight:950}
+.camera-readout{position:absolute;z-index:3;top:53px;left:22px;padding:6px 8px;border:1px solid rgba(254,255,224,.5);border-radius:9px;background:rgba(23,70,70,.85);color:var(--cream);font-size:9px;font-weight:900}
+.camera-buttons{display:flex;gap:8px;margin-top:10px}
+.camera-buttons .btn{flex:1}
+.feedback-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;margin-top:14px}
+.feedback-card,.tracking-card{padding:16px;border:1.5px solid var(--teal);border-radius:17px;background:var(--cream);color:var(--teal);box-shadow:4px 5px var(--teal)}
+.feedback-card[data-state="good"]{background:var(--lime)}
+.feedback-status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--teal);border-radius:99px;background:var(--rose);color:var(--cream);font-size:9px;font-weight:950;letter-spacing:.4px}
+.feedback-card[data-state="good"] .feedback-status{background:var(--teal);color:var(--lime)}
+.feedback-card h3{margin:10px 0 4px;font:24px/.9 var(--display);text-transform:uppercase}
+.feedback-card p{margin:0;color:#345b53;font-size:11px}
+.tip-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tip-chips span{padding:5px 7px;border:1px dashed var(--teal);border-radius:99px;background:#F0F5C8;font-size:9px;font-weight:900}
+.match-row{display:flex;align-items:center;gap:8px;margin:10px 0 12px;font-size:10px;font-weight:900}
+.match-track{height:9px;flex:1;border:1px solid var(--teal);border-radius:99px;background:white;overflow:hidden}
+.match-track span{display:block;width:72%;height:100%;background:var(--rose);transition:width .3s}
+.feedback-card[data-state="good"] .match-track span{width:96%;background:var(--teal)}
+.feedback-actions{display:flex;gap:7px;flex-wrap:wrap}
+.tracking-card h3{margin:1px 0 9px;font:21px/.9 var(--display);text-transform:uppercase}
+.track-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:10px;font-weight:850}
+.track-row:last-child{border-bottom:0}
+.track-ok{color:#174646;background:var(--lime);padding:3px 7px;border-radius:99px;font-size:9px}
+.track-adjust{color:var(--cream);background:var(--rose);padding:3px 7px;border-radius:99px;font-size:9px}
+@media(max-width:740px){.session-intro{align-items:flex-start;flex-direction:column}.coach-grid,.feedback-layout{grid-template-columns:1fr}.mascot-stage{height:190px}.camera-frame{min-height:280px}.camera-buttons{flex-direction:column}.session-steps span{font-size:9px}.feedback-actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" data-screen="home" aria-label="Hands Together home"><span class="brandmark">h!</span><span class="brandname">Hands Together<small>ISL · Learn & connect</small></span></button>
+  <nav class="nav" aria-label="Main screens">
+    <button class="active" data-screen="home"><i>⌂</i><span>Home</span></button><button data-screen="camera"><i>◎</i><span>Camera practice</span></button><button data-screen="learn"><i>✿</i><span>Learn</span></button><button data-screen="dictionary"><i>▤</i><span>Dictionary</span></button><button data-screen="play"><i>✷</i><span>Play & collect</span></button><button data-screen="community"><i>♡</i><span>Community</span></button><button data-screen="progress"><i>↗</i><span>Progress</span></button><button data-screen="saved"><i>♥</i><span>Saved signs</span></button>
+  </nav>
+  <div class="top-actions"><span class="streak">✦ 7 day streak</span><button class="round-btn" data-screen="notifications" aria-label="Notifications">♧</button><button class="profile" data-screen="profile"><span class="avatar">PS</span><span class="profile-name">Priya ⌄</span></button></div>
+</header>
+<main>
+  <section class="screen active" id="screen-home">
+    <div class="hero"><div class="hero-copy"><span class="kicker">Come as you are · Sign a little every day</span><h1>Make room<br>for <em>hello.</em></h1><p>Watch Moti demonstrate an ISL sign, mirror it in your camera, and get kind guidance as you practise.</p><div class="hero-actions"><button class="btn yellow" data-screen="camera">Start a camera lesson ↗</button><button class="btn" data-screen="learn">Explore your learning path</button></div></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="hello"><small>TODAY’S LITTLE SIGN</small><strong>HELLO!</strong><span>watch · mirror · learn</span></div><span class="flower sticker1">✿</span><span class="sticker2">MOTI IS READY TO SIGN</span><span class="sticker3">✦</span></div></div>
+    <div class="marquee"><span>SIGN IT · SHARE IT · LEARN IT · SIGN IT · SHARE IT · LEARN IT · SIGN IT · SHARE IT · LEARN IT · SIGN IT · SHARE IT ·&nbsp;</span></div>
+    <div class="stats"><div class="stat"><i>✦</i><div><b>7 days</b><small>of showing up</small></div></div><div class="stat"><i>✋</i><div><b>18 signs</b><small>in your toolkit</small></div></div><div class="stat"><i>◉</i><div><b>82%</b><small>practice confidence</small></div></div></div>
+    <div class="section-title"><h2>Your next little wins</h2><button class="link" data-screen="progress">See your progress ↗</button></div>
+    <div class="home-cards"><article class="card continue"><span class="label">Your learning path · Unit 01</span><span class="flower">✿</span><h3>Everyday greetings</h3><p>Lesson 4 of 6 · You’re on a lovely roll.</p><div class="meter"><span></span></div><button class="btn dark" data-screen="learn">Pick up where you left off →</button></article><article class="card community-promo"><span class="label">Good things happen together</span><h3>Your first community hello?</h3><p>Meet other learners, swap tiny wins, and practise in friendly circles.</p><button class="btn hot" data-screen="community">Find your people ↗</button></article></div>
+    <div class="card week"><b>This week’s rhythm ✿</b><span class="day done">M</span><span class="day done">T</span><span class="day done">W</span><span class="day done">T</span><span class="day done">F</span><span class="day done">S</span><span class="day today">S</span></div>
+  </section>
+  <section class="screen" id="screen-learn">
+    <div class="heading"><div><span class="kicker">Choose what you want to say</span><h1>Learn by word category.</h1><p>Pick a topic, explore its signs, then practise each one with Moti and your camera.</p></div><button class="btn hot" data-screen="saved">♥ Review saved signs</button></div>
+    <div class="word-categories" id="word-categories">
+      <button class="category-card active" data-learn-category="greetings"><span class="category-mark">✿</span><span><b>Greetings</b><small>Hello · Thank you · Good morning</small></span><strong>06</strong></button>
+      <button class="category-card" data-learn-category="food"><span class="category-mark">◉</span><span><b>Food & drink</b><small>Water · Rice · Tea</small></span><strong>12</strong></button>
+      <button class="category-card" data-learn-category="everyday"><span class="category-mark">✦</span><span><b>Everyday life</b><small>Please · Help · Home</small></span><strong>14</strong></button>
+      <button class="category-card" data-learn-category="people"><span class="category-mark">♡</span><span><b>People</b><small>Friend · Family · Teacher</small></span><strong>09</strong></button>
+      <button class="category-card" data-learn-category="feelings"><span class="category-mark">☺</span><span><b>Feelings</b><small>Happy · Sad · Excited</small></span><strong>08</strong></button>
+      <button class="category-card" data-learn-category="places"><span class="category-mark">⌂</span><span><b>Places</b><small>School · Hospital · Market</small></span><strong>10</strong></button>
+    </div>
+    <div class="word-shelf">
+      <div class="shelf-heading"><div><span class="kicker" id="category-kicker">START WITH THE BASICS</span><h2 id="category-title">Greetings</h2><p id="category-description">Friendly signs for meeting someone and sharing a little warmth.</p></div><span class="label">CHOOSE A WORD TO PRACTISE</span></div>
+      <div class="word-list" id="category-words">
+        <button class="word-item" data-learn-sign="HELLO"><b>Hello</b><small>Open a conversation</small><span>Practice with Moti →</span></button>
+        <button class="word-item" data-learn-sign="THANK YOU"><b>Thank you</b><small>Share appreciation</small><span>Practice with Moti →</span></button>
+        <button class="word-item" data-learn-sign="GOOD MORNING"><b>Good morning</b><small>Start the day warmly</small><span>Practice with Moti →</span></button>
+        <button class="word-item" data-learn-sign="PLEASE"><b>Please</b><small>Make a polite request</small><span>Practice with Moti →</span></button>
+      </div>
+      <div class="camera-path"><div><b>Learn by doing</b><p>Moti signs continuously. Your camera tracks your movement and gives guidance as you go.</p></div><button class="btn dark" id="start-category-camera" data-screen="camera">Start camera practice ◎</button></div>
+    </div>
+  </section>
+  <section class="screen" id="screen-review">
+    <div class="heading"><div><span class="kicker">A small game to help it stick</span><h1>Quick sign recall.</h1><p>Match a word you’ve practised before. Your main lesson is always camera-led.</p></div><button class="btn yellow" data-screen="camera">Back to camera practice ◎</button></div>
+    <div class="practice-grid"><aside class="practice-poster"><span class="label">Quick round · 2 minutes</span><h2>Remember it.<br>Then own it.</h2><div class="big-flower">✿</div><small>FIVE TINY QUESTIONS · TEN POINTS EACH</small></aside><article class="quiz"><div class="quiz-head"><b>ROUND <span id="round">01</span> / 05</b><div class="quiz-track"><span id="quiz-fill"></span></div><b>✦ +10</b></div><div class="word-prompt"><small>PICTURE THE SIGN IN YOUR MIND</small><strong id="question">HELLO</strong></div><h3>What does this sign mean?</h3><div class="answers" id="answers"><button class="answer" data-correct="true"><span>A</span>Hi there</button><button class="answer" data-correct="false"><span>B</span>Good night</button><button class="answer" data-correct="false"><span>C</span>See you tomorrow</button><button class="answer" data-correct="false"><span>D</span>My name is…</button></div><div class="quiz-bottom"><p class="feedback" id="feedback" aria-live="polite">Pick the answer that feels right.</p><button class="btn dark" id="check">Check my answer →</button></div></article></div><div class="card tip"><b>✦ A gentle reminder</b> &nbsp; Watch the face and body too. Expression can add meaning to an ISL sign.</div>
+  </section>
+  <section class="screen" id="screen-camera">
+    <div class="heading"><div><span class="kicker">Watch · mirror · keep signing</span><h1>Learn it with Moti.</h1><p>Moti loops the sign while your camera tracks your hands and gives you feedback as you move.</p></div><span class="label">✿ CONTINUOUS CAMERA LESSON</span></div>
+    <div class="session-intro"><div><small>CURRENT SIGN · 01 OF 05</small><strong id="current-sign">HELLO</strong></div><div class="session-steps"><span class="active">01&nbsp; MOTI SIGNS IN A LOOP</span><span>02&nbsp; CAMERA TRACKS</span><span>03&nbsp; AUTO-ADVANCE ON MATCH</span></div></div>
+    <div class="coach-grid">
+      <article class="mascot-card">
+          <div class="mascot-head"><div><span class="label">Your animated guide</span><h2 id="mascot-title">Moti says hello!</h2><p>The sign keeps looping. Follow along whenever you’re ready.</p></div><span class="demo-tag">SIGN DEMO · LOOPING</span></div>
+        <div class="mascot-stage" id="mascot-stage">
+          <svg class="mascot-svg" viewBox="0 0 220 240" role="img" aria-label="Animated flower mascot demonstrating the hello sign">
+            <g class="mascot-arm left"><path d="M78 145 Q58 130 55 103 L48 83"/><path d="M48 86 L42 68 M48 86 L49 64 M48 86 L57 68" stroke-width="7"/></g>
+            <g class="mascot-arm right"><path d="M142 145 Q163 128 166 103 L175 80"/><path d="M175 83 L168 63 M175 83 L178 60 M175 83 L186 66" stroke-width="7"/></g>
+            <path d="M73 130 Q110 111 147 130 L163 211 Q110 229 57 211Z" fill="#35C1C2" stroke="#174646" stroke-width="5"/>
+            <circle cx="110" cy="75" r="43" fill="#D0E86E" stroke="#174646" stroke-width="5"/>
+            <circle cx="94" cy="74" r="4" fill="#174646"/><circle cx="126" cy="74" r="4" fill="#174646"/>
+            <path d="M98 91 Q110 101 122 91" fill="none" stroke="#174646" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="110" cy="22" r="10" fill="#B5185F"/><circle cx="94" cy="29" r="10" fill="#B5185F"/><circle cx="126" cy="29" r="10" fill="#B5185F"/><circle cx="110" cy="22" r="5" fill="#FEFFE0"/>
+            <path d="M92 152 Q110 163 128 152" fill="none" stroke="#FEFFE0" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span class="mascot-name" id="mascot-name">MOTI · HELLO</span>
+        </div>
+        <div class="mascot-controls"><button class="btn dark" id="pause-mascot">Ⅱ&nbsp; Pause Moti</button><button class="btn" id="slow-mascot">◷&nbsp; Slow it down</button></div>
+      </article>
+      <div>
+        <div class="camera-frame tracking-on" id="camera-frame">
+          <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+          <div class="cam-top"><span><i class="cam-dot"></i><span id="cam-status">TRACKING ACTIVE</span></span><span class="cam-status-pill">TOUCHDESIGNER · HAND TRACKING</span></div>
+          <span class="camera-readout" id="camera-readout">BOTH HANDS FOUND · MOVEMENT TRACKED</span>
+          <div class="person" aria-hidden="true"><div class="person-head"></div><div class="person-body"></div><div class="person-hand"></div></div>
+          <svg class="tracking-svg" viewBox="0 0 300 230" aria-hidden="true">
+            <path d="M94 115 L105 94 L119 82 L132 88 L140 105 L132 122 L118 130 L105 125 Z M94 115 L80 106 L68 110 L74 124 L91 131 M206 111 L218 91 L232 81 L243 88 L249 105 L239 121 L224 129 L211 123 Z M206 111 L190 104 L179 112 L188 125 L204 130"/>
+            <circle cx="94" cy="115" r="4"/><circle cx="105" cy="94" r="4"/><circle cx="119" cy="82" r="4"/><circle cx="132" cy="88" r="4"/><circle cx="140" cy="105" r="4"/><circle cx="132" cy="122" r="4"/><circle cx="118" cy="130" r="4"/><circle cx="105" cy="125" r="4"/><circle cx="80" cy="106" r="4"/><circle cx="68" cy="110" r="4"/><circle cx="74" cy="124" r="4"/><circle cx="91" cy="131" r="4"/>
+            <circle cx="206" cy="111" r="4"/><circle cx="218" cy="91" r="4"/><circle cx="232" cy="81" r="4"/><circle cx="243" cy="88" r="4"/><circle cx="249" cy="105" r="4"/><circle cx="239" cy="121" r="4"/><circle cx="224" cy="129" r="4"/><circle cx="211" cy="123" r="4"/><circle cx="190" cy="104" r="4"/><circle cx="179" cy="112" r="4"/><circle cx="188" cy="125" r="4"/><circle cx="204" cy="130" r="4"/>
+          </svg>
+          <div class="cam-caption" id="cam-caption">MIRRORED CAMERA PREVIEW</div>
+          <div class="cam-bottom"><span>✦ FACE + HANDS IN FRAME</span><span id="tracking-state">LIVE · NO RECORDING</span></div>
+          <div class="cam-flash">NICE! ✦</div>
+        </div>
+        <div class="auto-flow"><span>CAMERA TRACKS CONTINUOUSLY</span><b>match HELLO&nbsp; → &nbsp;next sign starts automatically</b></div>
+      </div>
+    </div>
+    <div class="feedback-layout">
+      <article class="feedback-card" id="feedback-card" data-state="needs">
+        <span class="feedback-status" id="feedback-status">✦&nbsp; ALMOST THERE</span>
+        <h3 id="feedback-title">One small adjustment.</h3>
+        <p id="feedback-copy">Your hand is a little low in the frame. Lift it toward the glowing guide, then try the sign again.</p>
+        <div class="tip-chips" id="tip-chips"><span>Hand height · lift slightly</span><span>Movement · smooth and steady</span></div>
+        <div class="match-row"><span>Sign match</span><div class="match-track"><span id="match-fill"></span></div><b id="match-score">72%</b></div>
+        <div class="auto-feedback">Keep following Moti. The camera will check each movement and stay on this sign until it matches.</div>
+      </article>
+      <article class="tracking-card"><span class="kicker">Live movement notes</span><h3>What the camera sees</h3><div class="track-row"><span>Hand landmarks</span><b class="track-ok" id="landmark-status">Both hands tracked</b></div><div class="track-row"><span>Hand height</span><b class="track-adjust" id="height-status">Adjust a little</b></div><div class="track-row"><span>Palm orientation</span><b class="track-ok" id="palm-status">On track</b></div><div class="track-row"><span>Movement path</span><b class="track-ok" id="path-status">Nice and smooth</b></div><div class="next-sign"><small>AUTO-ADVANCE QUEUE</small><b>HELLO <span>→</span> THANK YOU <span>→</span> PLEASE</b></div></article>
+    </div>
+  </section>
+  <section class="screen" id="screen-dictionary">
+    <div class="heading"><div><span class="kicker">Words you can carry with you</span><h1>Find a sign. Keep it close.</h1><p>Browse the starter library and save a few for later.</p></div><button class="btn dark" data-screen="saved">My saved signs ♥</button></div>
+    <div class="tools"><label class="search"><span>⌕</span><input type="search" id="dict-search" placeholder="Search hello, water, friend…" aria-label="Search sign dictionary"></label><div class="chips" id="dict-chips"><button class="chip active" data-category="all">All signs</button><button class="chip" data-category="greetings">Greetings</button><button class="chip" data-category="everyday">Everyday</button><button class="chip" data-category="people">People</button></div></div>
+    <div class="sign-grid" id="dict-grid">
+      <article class="sign" data-id="hello" data-category="greetings" data-word="hello"><div class="sign-art"><span class="sign-tag">Greeting</span><button class="heart saved" data-save="hello" aria-label="Unsave Hello">♥</button><div class="sign-word">HI!<small>HELLO</small></div></div><div class="sign-copy"><h3>Hello</h3><p>A warm way to greet someone.</p><div class="sign-actions"><small>Beginner · 20 sec</small><button class="mini" data-practice="HELLO">Try it →</button></div></div></article>
+      <article class="sign" data-id="thank-you" data-category="greetings" data-word="thank you"><div class="sign-art"><span class="sign-tag">Greeting</span><button class="heart saved" data-save="thank-you" aria-label="Unsave Thank you">♥</button><div class="sign-word">TY!<small>THANK YOU</small></div></div><div class="sign-copy"><h3>Thank you</h3><p>Share a little appreciation.</p><div class="sign-actions"><small>Beginner · 25 sec</small><button class="mini" data-practice="THANK YOU">Try it →</button></div></div></article>
+      <article class="sign" data-id="water" data-category="everyday" data-word="water"><div class="sign-art"><span class="sign-tag">Everyday</span><button class="heart saved" data-save="water" aria-label="Unsave Water">♥</button><div class="sign-word">H₂O<small>WATER</small></div></div><div class="sign-copy"><h3>Water</h3><p>A useful word for everyday moments.</p><div class="sign-actions"><small>Beginner · 20 sec</small><button class="mini" data-practice="WATER">Try it →</button></div></div></article>
+      <article class="sign" data-id="good-morning" data-category="greetings" data-word="good morning"><div class="sign-art"><span class="sign-tag">Greeting</span><button class="heart" data-save="good-morning" aria-label="Save Good morning">♡</button><div class="sign-word">GM<small>GOOD MORNING</small></div></div><div class="sign-copy"><h3>Good morning</h3><p>A bright start to the day.</p><div class="sign-actions"><small>Beginner · 30 sec</small><button class="mini" data-practice="GOOD MORNING">Try it →</button></div></div></article>
+      <article class="sign" data-id="friend" data-category="people" data-word="friend"><div class="sign-art"><span class="sign-tag">People</span><button class="heart" data-save="friend" aria-label="Save Friend">♡</button><div class="sign-word">BFF<small>FRIEND</small></div></div><div class="sign-copy"><h3>Friend</h3><p>A lovely word to have in your pocket.</p><div class="sign-actions"><small>Beginner · 25 sec</small><button class="mini" data-practice="FRIEND">Try it →</button></div></div></article>
+      <article class="sign" data-id="please" data-category="everyday" data-word="please"><div class="sign-art"><span class="sign-tag">Everyday</span><button class="heart" data-save="please" aria-label="Save Please">♡</button><div class="sign-word">PLS<small>PLEASE</small></div></div><div class="sign-copy"><h3>Please</h3><p>Add a thoughtful touch to a request.</p><div class="sign-actions"><small>Beginner · 20 sec</small><button class="mini" data-practice="PLEASE">Try it →</button></div></div></article>
+      <div class="empty" id="dict-empty" style="display:none;grid-column:1/-1">No signs on this page yet. Try a different word or category.</div>
+    </div>
+  </section>
+  <section class="screen" id="screen-play">
+    <div class="heading"><div><span class="kicker">A little joy, collected</span><h1>Play. Practise. Pick up a badge.</h1><p>Small games make useful practice feel like play.</p></div><span class="label">✦&nbsp; 240 points</span></div>
+    <div class="play-banner"><span class="label">This week’s play page</span><h2>Good signs.<br>Good times.</h2><p>Take a tiny challenge, grow your sign collection, and celebrate every try.</p><div class="ticket"><b id="badge-count">08</b><small>BADGES<br>COLLECTED ✿</small></div></div>
+    <div class="section-title"><h2>Choose your little adventure</h2><span class="label">Fresh challenges weekly</span></div>
+    <div class="challenge-grid"><article class="challenge"><span class="challenge-icon">✿</span><h3>Greeting garden</h3><p>Grow a garden of friendly hellos.</p><button class="mini play-game">Play this game →</button></article><article class="challenge"><span class="challenge-icon">✦</span><h3>Memory match</h3><p>Match signs with their meanings.</p><button class="mini play-game">Play this game →</button></article><article class="challenge"><span class="challenge-icon">♡</span><h3>Daily brave try</h3><p>Practise one sign and log your moment.</p><button class="mini play-game">Play this game →</button></article></div>
+    <div class="card collect"><div><h3>Your next badge is close.</h3><p>Finish a quick challenge or revisit a few familiar signs.</p></div><button class="btn" data-screen="review">Play a quick recall round →</button><button class="btn yellow" id="claim">Collect today’s badge ✿</button></div>
+  </section>
+  <section class="screen" id="screen-community">
+    <div class="community-banner"><span class="kicker">A friendly place to learn out loud</span><h2>Good signs are better shared.</h2><p>Meet other learners, find a practice circle, and celebrate the little moments together.</p><span class="flower">✿</span></div>
+    <div class="community-layout"><div><div class="section-title" style="margin-top:0"><h2>From the community notebook</h2><button class="link" id="share-note">＋ Add a little win</button></div><div class="feed"><article class="post"><div class="post-head"><span class="post-avatar">AM</span><div><b>Anaya M.</b><small>Beginner circle · 12 min ago</small></div></div><p>Today I remembered “thank you” without checking my notes. Tiny win, big smile. ✦</p><div class="post-note">ONE SIGN AT A TIME · ✿</div><div class="post-actions"><button class="react">♡ 12 kind notes</button><button class="reply">↩ Say hello</button></div></article><article class="post"><div class="post-head"><span class="post-avatar">RK</span><div><b>Rohan K.</b><small>Practice buddy · Yesterday</small></div></div><p>We made a five-minute practice ritual before dinner. Anyone else learning with a buddy?</p><div class="post-actions"><button class="react">♡ 8 kind notes</button><button class="reply">↩ Join in</button></div></article></div></div><aside class="community-side"><article class="card club"><span class="label">Meet up · online</span><h3>Sunday sign circle</h3><p>Practise simple greetings together. Camera on or off, all welcome.</p><button class="btn yellow rsvp">Save my spot ↗</button></article><article class="card event"><span class="event-date">FRI · 6:30 PM</span><h3>Show & tell: a sign you love</h3><p>A relaxed room for learners at every stage.</p><button class="btn dark rsvp">I’m interested ♡</button></article></aside></div>
+  </section>
+  <section class="screen" id="screen-progress">
+    <div class="heading"><div><span class="kicker">Look how far you’ve come</span><h1>Your progress, in full bloom.</h1><p>There’s no rush. Every practice session counts.</p></div><button class="btn hot" data-screen="play">See your badges ✿</button></div>
+    <div class="progress-banner"><div><span class="label">This month’s little story</span><h2>You’re building a lovely rhythm.</h2><p>Six practice days this week. Keep showing up as you are.</p></div><div class="score">82%<small>CONFIDENCE</small></div></div>
+    <div class="progress-stats"><div class="progress-stat"><b>18</b><small>Signs learned</small></div><div class="progress-stat"><b>7</b><small>Day streak</small></div><div class="progress-stat"><b>240</b><small>Points earned</small></div><div class="progress-stat"><b>6.5h</b><small>Time together</small></div></div>
+    <div class="progress-columns"><article class="card chart-card"><h3>Your practice garden</h3><div class="chart" aria-label="Minutes practised this week"><div class="bar" style="height:38%"><small>M</small></div><div class="bar" style="height:66%"><small>T</small></div><div class="bar" style="height:50%"><small>W</small></div><div class="bar" style="height:80%"><small>T</small></div><div class="bar" style="height:61%"><small>F</small></div><div class="bar" style="height:94%"><small>S</small></div><div class="bar" style="height:73%"><small>S</small></div></div></article><article class="card wins"><h3>Little things worth celebrating</h3><div class="win-list"><div class="win"><span>✦</span><div><b>First week, done</b><small>Practised seven days in a row</small></div></div><div class="win"><span>✿</span><div><b>Friendly beginnings</b><small>Learned ten greeting signs</small></div></div><div class="win"><span>♡</span><div><b>Curious collector</b><small>Saved three signs to revisit</small></div></div></div></article></div>
+  </section>
+  <section class="screen" id="screen-saved">
+    <div class="heading"><div><span class="kicker">Your personal pocket notebook</span><h1>Signs worth keeping close.</h1><p>Revisit a favourite, or bring it into your next camera lesson.</p></div><button class="btn dark" data-screen="camera">Practise my signs ↗</button></div>
+    <div class="saved-banner"><h2>A little library, just for you.</h2><p>Tap a heart in the dictionary to add a sign to your notebook.</p><span class="saved-count" id="saved-count">3 signs saved</span></div>
+    <div class="tools"><label class="search"><span>⌕</span><input id="saved-search" type="search" placeholder="Look through your saved signs…" aria-label="Search saved signs"></label><div class="chips"><button class="chip active" data-saved-filter="all">All saved</button><button class="chip" data-saved-filter="revision">Ready to review</button><button class="chip" data-saved-filter="collections">Greetings collection</button></div></div>
+    <div class="sign-grid" id="saved-grid"></div><div class="empty" id="saved-empty" style="display:none">Your notebook is waiting for its first sign. <button class="link" data-screen="dictionary">Browse the dictionary ↗</button></div>
+  </section>
+  <section class="screen" id="screen-notifications">
+    <div class="heading"><div><span class="kicker">A few kind reminders</span><h1>Your little updates.</h1><p>Notes from your learning path and your people.</p></div><button class="btn yellow" id="mark-read">Mark everything read ✓</button></div>
+    <div class="notices"><article class="notice unread"><span class="notice-icon">✿</span><div><b>Your Sunday sign circle is coming up</b><p>Sunday at 11:00 AM · Community</p></div></article><article class="notice unread"><span class="notice-icon">✦</span><div><b>Seven days in a row — look at you!</b><p>Your streak is still growing · Progress</p></div></article><article class="notice"><span class="notice-icon">♡</span><div><b>Anaya sent your practice note some love</b><p>“One sign at a time” · Community</p></div></article></div>
+  </section>
+  <section class="screen" id="screen-profile">
+    <div class="heading"><div><span class="kicker">Your own little corner</span><h1>Profile & preferences.</h1><p>Make this learning space feel like yours.</p></div></div>
+    <div class="profile-layout"><article class="card profile-card"><div class="profile-big">PS</div><h2>Priya Singh</h2><p>Curious beginner · Here for 3 weeks</p><span class="label">✦ 240 points</span></article><article class="card settings"><h3>Little settings</h3><div class="setting"><span>Gentle motion</span><button class="toggle" role="switch" aria-checked="true" aria-label="Toggle gentle motion"></button></div><div class="setting"><span>Weekly learning note</span><button class="toggle" role="switch" aria-checked="false" aria-label="Toggle weekly learning note"></button></div><div class="setting"><span>Show my practice streak</span><button class="toggle" role="switch" aria-checked="true" aria-label="Toggle practice streak"></button></div><div class="help"><b>Need a hand?</b> &nbsp; Help & support · Learning tips · About ISL</div></article></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var titles={home:1,learn:1,practice:1,camera:1,dictionary:1,play:1,review:1,community:1,progress:1,saved:1,notifications:1,profile:1};
+  var nav=[].slice.call(document.querySelectorAll(".nav button")),screens=[].slice.call(document.querySelectorAll(".screen"));
+  var data=[
+    {id:"hello",word:"Hello",category:"greetings",tag:"Greeting",symbol:"HI!",copy:"A warm way to greet someone.",duration:"Beginner · 20 sec"},
+    {id:"thank-you",word:"Thank you",category:"greetings",tag:"Greeting",symbol:"TY!",copy:"Share a little appreciation.",duration:"Beginner · 25 sec"},
+    {id:"water",word:"Water",category:"everyday",tag:"Everyday",symbol:"H₂O",copy:"A useful word for everyday moments.",duration:"Beginner · 20 sec"},
+    {id:"good-morning",word:"Good morning",category:"greetings",tag:"Greeting",symbol:"GM",copy:"A bright start to the day.",duration:"Beginner · 30 sec"},
+    {id:"friend",word:"Friend",category:"people",tag:"People",symbol:"BFF",copy:"A lovely word to have in your pocket.",duration:"Beginner · 25 sec"},
+    {id:"please",word:"Please",category:"everyday",tag:"Everyday",symbol:"PLS",copy:"Add a thoughtful touch to a request.",duration:"Beginner · 20 sec"}
+  ];
+  var quiz={
+    "HELLO":{answers:["Hi there","Good night","See you tomorrow","My name is…"],correct:0,explain:"“Hello” is a friendly greeting."},
+    "THANK YOU":{answers:["You’re welcome","Please","Thank you","Good night"],correct:2,explain:"“Thank you” shares appreciation."},
+    "WATER":{answers:["Water","Friend","Good morning","Please"],correct:0,explain:"That’s right — this sign means “water.”"},
+    "GOOD MORNING":{answers:["Good morning","Good night","Thank you","Friend"],correct:0,explain:"“Good morning” is a friendly start to the day."},
+    "FRIEND":{answers:["Friend","Water","Goodbye","Please"],correct:0,explain:"That’s right — this sign means “friend.”"},
+    "PLEASE":{answers:["Thank you","Please","Hello","Friend"],correct:1,explain:"That’s right — this sign means “please.”"}
+  };
+  var saved=new Set(["hello","thank-you","water"]),category="all",savedMode="all",activeLearnCategory="greetings",picked=null,checked=false,toastTimer,badges=8;
+  var learnCategories={
+    greetings:{title:"Greetings",kicker:"START WITH THE BASICS",description:"Friendly signs for meeting someone and sharing a little warmth.",words:[["HELLO","Open a conversation"],["THANK YOU","Share appreciation"],["GOOD MORNING","Start the day warmly"],["PLEASE","Make a polite request"]]},
+    food:{title:"Food & drink",kicker:"SIGNS FOR THE TABLE",description:"Everyday words for meals, snacks, and asking for a drink.",words:[["FOOD","Talk about a meal"],["WATER","Ask for a drink"],["RICE","Name a familiar staple"],["TEA","Order a warm cup"]]},
+    everyday:{title:"Everyday life",kicker:"WORDS FOR EVERY DAY",description:"Useful signs for home, school, and daily routines.",words:[["PLEASE","Make a polite request"],["HELP","Ask someone to help"],["HOME","Talk about home"],["SCHOOL","Share where you’re going"]]},
+    people:{title:"People",kicker:"PEOPLE IN YOUR WORLD",description:"Signs for the friends, family, and teachers around you.",words:[["FRIEND","Talk about a friend"],["FAMILY","Introduce your family"],["TEACHER","Talk about learning"],["CHILD","Name a young person"]]},
+    feelings:{title:"Feelings",kicker:"SAY HOW YOU FEEL",description:"Build a small vocabulary for sharing how a moment feels.",words:[["HAPPY","Share a happy moment"],["SAD","Name a difficult feeling"],["EXCITED","Talk about anticipation"],["TIRED","Say you need a rest"]]},
+    places:{title:"Places",kicker:"PLACES YOU KNOW",description:"Explore useful words for familiar places in your day.",words:[["HOME","Talk about home"],["SCHOOL","Share where you’re going"],["HOSPITAL","Name a place for care"],["MARKET","Talk about shopping"]]}
+  };
+  var toast=document.getElementById("toast");
+  function say(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show")},2200)}
+  function go(id){if(id==="practice")id="camera";if(!titles[id])return;screens.forEach(function(s){s.classList.toggle("active",s.id==="screen-"+id)});nav.forEach(function(b){var on=b.dataset.screen===id;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.scrollTo({top:0,behavior:"smooth"})}
+  document.addEventListener("click",function(e){var b=e.target.closest("[data-screen]");if(b)go(b.dataset.screen)});
+  function setCurrentSign(word){var key=String(word||"HELLO").toUpperCase(),sequence=["HELLO","THANK YOU","GOOD MORNING","PLEASE","WATER","FRIEND"],index=sequence.indexOf(key);if(index<0){sequence.unshift(key);index=0}var next=sequence[(index+1)%sequence.length],after=sequence[(index+2)%sequence.length];document.getElementById("current-sign").textContent=key;document.getElementById("mascot-title").textContent="Moti signs "+key.toLowerCase()+"!";document.getElementById("mascot-name").textContent="MOTI · "+key;document.getElementById("camera-readout").textContent="BOTH HANDS FOUND · MOVEMENT TRACKED";document.getElementById("tracking-state").textContent="LIVE · NO RECORDING";document.querySelector(".auto-flow b").textContent="match "+key+" → "+next+" starts automatically";document.querySelector(".next-sign b").innerHTML=key+" <span>→</span> "+next+" <span>→</span> "+after}
+  function renderLearnCategory(id){var item=learnCategories[id]||learnCategories.greetings;activeLearnCategory=id;document.getElementById("category-title").textContent=item.title;document.getElementById("category-kicker").textContent=item.kicker;document.getElementById("category-description").textContent=item.description;document.querySelectorAll(".category-card").forEach(function(b){b.classList.toggle("active",b.dataset.learnCategory===id)});document.getElementById("category-words").innerHTML=item.words.map(function(w){return '<button class="word-item" data-learn-sign="'+w[0]+'"><b>'+w[0].toLowerCase()+'</b><small>'+w[1]+'</small><span>Practice with Moti →</span></button>'}).join("")}
+  function setQuestion(word){var key=String(word||"HELLO").toUpperCase(),q=quiz[key]||quiz.HELLO;document.getElementById("question").textContent=key;document.getElementById("answers").innerHTML=q.answers.map(function(a,i){return '<button class="answer" data-correct="'+(i===q.correct)+'"><span>'+String.fromCharCode(65+i)+'</span>'+a+'</button>'}).join("");picked=null;checked=false;document.getElementById("feedback").textContent="Pick the answer that feels right.";document.getElementById("check").textContent="Check my answer →"}
+  function savedCard(s){var yes=saved.has(s.id);return '<article class="sign" data-id="'+s.id+'" data-category="'+s.category+'"><div class="sign-art"><span class="sign-tag">'+s.tag+'</span><button class="heart '+(yes?"saved":"")+'" data-save="'+s.id+'" aria-label="'+(yes?"Unsave ":"Save ")+s.word+'">'+(yes?"♥":"♡")+'</button><div class="sign-word">'+s.symbol+'<small>'+s.word.toUpperCase()+'</small></div></div><div class="sign-copy"><h3>'+s.word+'</h3><p>'+s.copy+'</p><div class="sign-actions"><small>'+s.duration+'</small><button class="mini" data-practice="'+s.word.toUpperCase()+'">Try it →</button></div></div></article>'}
+  function drawSaved(){var q=document.getElementById("saved-search").value.trim().toLowerCase();var rows=data.filter(function(s){return saved.has(s.id)&&(s.word.toLowerCase().indexOf(q)>=0||s.category.indexOf(q)>=0)&&(savedMode!=="collections"||s.category==="greetings")});if(savedMode==="revision")rows.reverse();var grid=document.getElementById("saved-grid");grid.innerHTML=rows.map(savedCard).join("");document.getElementById("saved-count").textContent=saved.size+(saved.size===1?" sign saved":" signs saved");document.getElementById("saved-empty").style.display=saved.size?"none":"block";grid.style.display=saved.size?"grid":"none";if(saved.size&&rows.length===0){grid.innerHTML='<div class="empty" style="grid-column:1/-1">No matching signs in this view. Try another search.</div>';grid.style.display="grid"}}
+  function updateSaves(){document.querySelectorAll("#dict-grid [data-save]").forEach(function(b){var yes=saved.has(b.dataset.save),item=data.find(function(s){return s.id===b.dataset.save});b.classList.toggle("saved",yes);b.textContent=yes?"♥":"♡";b.setAttribute("aria-label",(yes?"Unsave ":"Save ")+item.word)});drawSaved()}
+  document.addEventListener("click",function(e){var b=e.target.closest("[data-save]");if(b){var item=data.find(function(s){return s.id===b.dataset.save});if(saved.has(item.id)){saved.delete(item.id);say(item.word+" removed from your notebook.")}else{saved.add(item.id);say(item.word+" tucked into your notebook.")}updateSaves()}var p=e.target.closest("[data-practice]");if(p){setCurrentSign(p.dataset.practice);go("camera")}});
+  function filterDictionary(){var q=document.getElementById("dict-search").value.trim().toLowerCase(),n=0;document.querySelectorAll("#dict-grid .sign").forEach(function(s){var on=s.dataset.word.indexOf(q)>=0&&(category==="all"||s.dataset.category===category);s.style.display=on?"":"none";if(on)n++});document.getElementById("dict-empty").style.display=n?"none":"block"}
+  document.getElementById("dict-search").addEventListener("input",filterDictionary);
+  document.querySelectorAll("#dict-chips .chip").forEach(function(c){c.addEventListener("click",function(){category=c.dataset.category;document.querySelectorAll("#dict-chips .chip").forEach(function(x){x.classList.toggle("active",x===c)});filterDictionary()})});
+  document.getElementById("saved-search").addEventListener("input",drawSaved);
+  document.querySelectorAll("[data-saved-filter]").forEach(function(c){c.addEventListener("click",function(){savedMode=c.dataset.savedFilter;document.querySelectorAll("[data-saved-filter]").forEach(function(x){x.classList.toggle("active",x===c)});drawSaved()})});
+  document.querySelectorAll(".category-card").forEach(function(b){b.addEventListener("click",function(){renderLearnCategory(b.dataset.learnCategory)})});
+  document.getElementById("category-words").addEventListener("click",function(e){var b=e.target.closest("[data-learn-sign]");if(b){setCurrentSign(b.dataset.learnSign);go("camera")}});
+  document.getElementById("start-category-camera").addEventListener("click",function(){var item=learnCategories[activeLearnCategory];if(item&&item.words.length)setCurrentSign(item.words[0][0])});
+  document.getElementById("answers").addEventListener("click",function(e){var b=e.target.closest(".answer");if(!b||checked)return;picked=b;document.querySelectorAll(".answer").forEach(function(x){x.classList.toggle("selected",x===b)})});
+  document.getElementById("check").addEventListener("click",function(){var f=document.getElementById("feedback"),w=document.getElementById("question").textContent,q=quiz[w]||quiz.HELLO;if(!checked){if(!picked){f.textContent="Choose a little answer first.";f.style.color="var(--rose)";return}checked=true;var ok=picked.dataset.correct==="true";picked.classList.add(ok?"correct":"wrong");document.querySelector('.answer[data-correct="true"]').classList.add("correct");f.textContent=(ok?"Lovely! ":"Not quite. ")+q.explain;f.style.color=ok?"var(--teal)":"var(--rose)";this.textContent="Next little round →";if(ok)say("+10 points · lovely work!")}else{setQuestion("THANK YOU");document.getElementById("round").textContent="02";document.getElementById("quiz-fill").style.width="42%";say("Next page: thank you.")}});
+  document.getElementById("pause-mascot").addEventListener("click",function(){
+    var stage=document.getElementById("mascot-stage"),paused=stage.classList.toggle("mascot-paused");
+    this.textContent=paused?"▶  Resume Moti":"Ⅱ  Pause Moti";
+    say(paused?"Moti paused · camera tracking continues.":"Moti is signing in a loop again.");
+  });
+  document.getElementById("slow-mascot").addEventListener("click",function(){
+    var stage=document.getElementById("mascot-stage"),slow=stage.classList.toggle("mascot-slow");
+    this.textContent=slow?"▶  Normal speed":"◷  Slow it down";
+    say(slow?"Moti is signing more slowly.":"Moti is back to regular speed.");
+  });
+  document.querySelectorAll(".play-game").forEach(function(b){b.addEventListener("click",function(){b.textContent="Ready to play ✓";say("Challenge selected · let’s play!")})});
+  document.getElementById("claim").addEventListener("click",function(){badges++;document.getElementById("badge-count").textContent=String(badges).padStart(2,"0");this.textContent="Badge collected ✓";say("A new little badge is yours!")});
+  document.querySelectorAll(".rsvp").forEach(function(b){b.addEventListener("click",function(){b.textContent="You’re on the list ✓";say("Saved your place in the community screen.")})});
+  document.querySelectorAll(".react,.reply").forEach(function(b){b.addEventListener("click",function(){b.textContent=b.classList.contains("react")?"♥ 13 kind notes":"↩ Hello, friend!";say("A little kindness goes a long way.")})});
+  document.getElementById("share-note").addEventListener("click",function(){say("Community post composer preview is ready.")});
+  document.getElementById("mark-read").addEventListener("click",function(){document.querySelectorAll(".notice").forEach(function(n){n.classList.remove("unread")});say("All caught up!")});
+  document.querySelectorAll(".toggle").forEach(function(b){b.addEventListener("click",function(){b.setAttribute("aria-checked",b.getAttribute("aria-checked")==="true"?"false":"true")})});
+  setQuestion("HELLO");renderLearnCategory(activeLearnCategory);drawSaved();
+}());
+</script>
+</body>
+</html>
